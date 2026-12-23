@@ -1,0 +1,24 @@
+{
+  "$schema": "../move-spec.schema.json",
+  "name": "whip-pan",
+  "intent": "hide a cut or jump attention; cut on the fastest frames",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "sensor_width_mm": 36,
+  "duration_s": 0.5,
+  "lens": {
+    "focal_mm": 35
+  },
+  "profile": {
+    "type": "minjerk"
+  },
+  "move": {
+    "type": "static",
+    "position": [0, 1.1, 2.8]
+  },
+  "look": {
+    "type": "pan",
+    "yaw_deg": [0, -90],
+    "pitch_deg": -5
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../templates/move-spec.schema.json",
+  "name": "hero-reveal",
+  "intent": "arrive from above and to the side, land just below the label and hold for the packshot",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "sensor_width_mm": 36,
+  "duration_s": 6,
+  "hold_end_s": 1.0,
+  "lens": {
+    "focal_mm": 35,
+    "focal_end_mm": 42
+  },
+  "profile": {
+    "type": "trapezoid",
+    "ease_in": 0.2,
+    "ease_out": 0.4
+  },
+  "move": {
+    "type": "spline",
+    "curve": "centripetal",
+    "points": [
+      [-1.2, 1.8, 3.1],
+      [-0.8, 1.42, 2.95],
+      [-0.3, 1.12, 2.75],
+      [0.2, 1.0, 2.45]
+    ]
+  },
+  "look": {
+    "type": "spline",
+    "points": [
+      [-0.35, 0.45, 0],
+      [-0.1, 0.72, 0],
+      [0, 0.8, 0]
+    ]
+  },
+  "look_spring": {
+    "omega": 7.0,
+    "zeta": 1.0
+  },
+  "handheld": {
+    "preset": "tripod-micro",
+    "seed": 5,
+    "reference_focal_mm": 35
+  },
+  "sharp_background": false,
+  "check_points": [
+    [0, 1.17, 0],
+    [0, 0.76, 0.151],
+    [-2.15, 1.4, -2.14],
+    [-1.6, 1.4, -2.14],
+    [-1.05, 1.4, -2.14],
+    [-0.5, 1.4, -2.14],
+    [0.05, 1.4, -2.14],
+    [0.6, 1.4, -2.14],
+    [1.15, 1.4, -2.14],
+    [1.7, 1.4, -2.14],
+    [2.25, 1.4, -2.14]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../move-spec.schema.json",
+  "name": "orbit-hero",
+  "intent": "show the form of the product and let the background turn behind it",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "sensor_width_mm": 36,
+  "duration_s": 4,
+  "hold_end_s": 0.4,
+  "lens": {
+    "focal_mm": 40
+  },
+  "profile": {
+    "type": "trapezoid",
+    "ease_in": 0.25,
+    "ease_out": 0.4
+  },
+  "move": {
+    "type": "orbit",
+    "center": [0, 0, 0],
+    "radius": 3.1,
+    "azimuth_deg": [-15, 10],
+    "height": [1.25, 1.1]
+  },
+  "look": {
+    "type": "point",
+    "target": [0, 0.76, 0]
+  },
+  "sharp_background": false,
+  "check_points": [
+    [-2.15, 1.4, -2.14],
+    [-1.6, 1.4, -2.14],
+    [-1.05, 1.4, -2.14],
+    [-0.5, 1.4, -2.14],
+    [0.05, 1.4, -2.14],
+    [0.6, 1.4, -2.14],
+    [1.15, 1.4, -2.14],
+    [1.7, 1.4, -2.14],
+    [2.25, 1.4, -2.14],
+    [-0.92, 1.3, 1.05],
+    [1.0, 0.75, 0.8]
+  ]
+}

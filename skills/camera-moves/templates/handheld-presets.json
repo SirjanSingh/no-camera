@@ -1,0 +1,35 @@
+{
+  "about": "Starting points tuned by eye, not measurements of an operator. rms is per channel over a long take. Bands follow how handheld motion is usually described: slow body sway below about 1 Hz, aim corrections of a few Hz, hand tremor near 8 to 12 Hz (dropped automatically when the frame rate cannot show it).",
+  "presets": {
+    "tripod-micro": {
+      "use": "locked-off shot that should not look mathematically dead",
+      "layers": [
+        {"name": "breathe", "band_hz": [0.5, 1.2], "rms": {"pitch_deg": 0.015, "yaw_deg": 0.02}}
+      ]
+    },
+    "steady": {
+      "use": "shoulder or gimbal-less operator standing still",
+      "layers": [
+        {"name": "sway", "band_hz": [0.5, 1.0], "rms": {"pitch_deg": 0.1, "yaw_deg": 0.14, "roll_deg": 0.04, "x_mm": 4.0, "y_mm": 3.0, "z_mm": 3.0}},
+        {"name": "correction", "band_hz": [1.5, 3.5], "rms": {"pitch_deg": 0.05, "yaw_deg": 0.06, "roll_deg": 0.015}},
+        {"name": "tremor", "band_hz": [8.0, 12.0], "rms": {"pitch_deg": 0.012, "yaw_deg": 0.012}}
+      ]
+    },
+    "documentary": {
+      "use": "observational, urgent interview or behind the scenes",
+      "layers": [
+        {"name": "sway", "band_hz": [0.5, 1.2], "rms": {"pitch_deg": 0.3, "yaw_deg": 0.45, "roll_deg": 0.15, "x_mm": 10.0, "y_mm": 8.0, "z_mm": 8.0}},
+        {"name": "correction", "band_hz": [1.5, 4.0], "rms": {"pitch_deg": 0.15, "yaw_deg": 0.2, "roll_deg": 0.06}},
+        {"name": "tremor", "band_hz": [8.0, 12.0], "rms": {"pitch_deg": 0.03, "yaw_deg": 0.03}}
+      ]
+    },
+    "walking": {
+      "use": "operator walking with the subject, vertical step bounce",
+      "layers": [
+        {"name": "steps", "band_hz": [1.7, 2.0], "rms": {"y_mm": 18.0, "pitch_deg": 0.2, "roll_deg": 0.25}},
+        {"name": "side", "band_hz": [0.8, 1.0], "rms": {"x_mm": 14.0, "yaw_deg": 0.3}},
+        {"name": "correction", "band_hz": [1.5, 4.0], "rms": {"pitch_deg": 0.15, "yaw_deg": 0.15}}
+      ]
+    }
+  }
+}

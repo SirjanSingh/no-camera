@@ -1,0 +1,38 @@
+{
+  "$schema": "../move-spec.schema.json",
+  "name": "truck-parallax",
+  "intent": "lay out a space; depth from near layers sliding faster than far ones",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "sensor_width_mm": 36,
+  "duration_s": 5,
+  "lens": {
+    "focal_mm": 35
+  },
+  "profile": {
+    "type": "trapezoid",
+    "ease_in": 0.2,
+    "ease_out": 0.2
+  },
+  "move": {
+    "type": "line",
+    "start": [-0.35, 1.1, 3.2],
+    "end": [0.35, 1.1, 3.2]
+  },
+  "look": {
+    "type": "direction",
+    "direction": [0, -0.08, -1]
+  },
+  "sharp_background": false,
+  "check_points": [
+    [-2.15, 1.4, -2.14],
+    [-1.6, 1.4, -2.14],
+    [-1.05, 1.4, -2.14],
+    [-0.5, 1.4, -2.14],
+    [0.05, 1.4, -2.14],
+    [0.6, 1.4, -2.14],
+    [1.15, 1.4, -2.14],
+    [1.7, 1.4, -2.14],
+    [2.25, 1.4, -2.14]
+  ]
+}

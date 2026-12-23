@@ -1,0 +1,10 @@
+{
+  "about": "Limits used by scripts/check_track.py. 'basis' says whether a number comes from a published source or is a house default you should change to suit the shot.",
+  "limits": {
+    "max_frame_widths_per_s": {"value": 0.142857, "unit": "frame widths per second", "basis": "published guideline: one frame width in no less than 7 s at 24 fps with a 180 degree shutter (RED, Camera Panning Speed). A guideline, not a threshold."},
+    "max_roll_deg_per_s": {"value": 5.0, "unit": "deg/s", "basis": "house default"},
+    "max_zoom_ratio_per_s": {"value": 1.25, "unit": "focal length ratio per second", "basis": "house default"},
+    "max_end_speed_m_s": {"value": 0.02, "unit": "m/s", "basis": "house default for a move that lands before the cut"},
+    "max_end_turn_deg_per_s": {"value": 1.0, "unit": "deg/s", "basis": "house default for a move that lands before the cut"}
+  }
+}

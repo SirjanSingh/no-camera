@@ -1,0 +1,41 @@
+{
+  "$schema": "../move-spec.schema.json",
+  "name": "dolly-zoom",
+  "intent": "the world shifts around a fixed subject: shock or sudden doubt",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "sensor_width_mm": 36,
+  "duration_s": 3,
+  "hold_start_s": 0.3,
+  "hold_end_s": 0.3,
+  "lens": {
+    "focal_mm": 24
+  },
+  "profile": {
+    "type": "minjerk"
+  },
+  "move": {
+    "type": "line",
+    "start": [0, 0.95, 1.5],
+    "end": [0, 0.95, 3.0]
+  },
+  "look": {
+    "type": "point",
+    "target": [0, 0.85, 0]
+  },
+  "dolly_zoom": {
+    "subject": [0, 0.85, 0]
+  },
+  "sharp_background": false,
+  "check_points": [
+    [-2.15, 1.4, -2.14],
+    [-1.6, 1.4, -2.14],
+    [-1.05, 1.4, -2.14],
+    [-0.5, 1.4, -2.14],
+    [0.05, 1.4, -2.14],
+    [0.6, 1.4, -2.14],
+    [1.15, 1.4, -2.14],
+    [1.7, 1.4, -2.14],
+    [2.25, 1.4, -2.14]
+  ]
+}

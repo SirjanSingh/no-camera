@@ -1,0 +1,46 @@
+{
+  "$schema": "../move-spec.schema.json",
+  "name": "crane-reveal",
+  "intent": "rise from product level to show the whole set; scale and arrival",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "sensor_width_mm": 36,
+  "duration_s": 6,
+  "hold_end_s": 0.6,
+  "lens": {
+    "focal_mm": 32
+  },
+  "profile": {
+    "type": "trapezoid",
+    "ease_in": 0.3,
+    "ease_out": 0.4
+  },
+  "move": {
+    "type": "crane",
+    "pivot": [0, 0.55, 0.6],
+    "arm_length": 2.6,
+    "swing_deg": [14, 0],
+    "boom_deg": [3, 30]
+  },
+  "look": {
+    "type": "line",
+    "start": [0, 0.85, 0],
+    "end": [0, 0.6, 0]
+  },
+  "look_spring": {
+    "omega": 6.0,
+    "zeta": 1.0
+  },
+  "sharp_background": false,
+  "check_points": [
+    [-2.15, 1.4, -2.14],
+    [-1.6, 1.4, -2.14],
+    [-1.05, 1.4, -2.14],
+    [-0.5, 1.4, -2.14],
+    [0.05, 1.4, -2.14],
+    [0.6, 1.4, -2.14],
+    [1.15, 1.4, -2.14],
+    [1.7, 1.4, -2.14],
+    [2.25, 1.4, -2.14]
+  ]
+}

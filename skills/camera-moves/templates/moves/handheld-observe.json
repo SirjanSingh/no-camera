@@ -1,0 +1,41 @@
+{
+  "$schema": "../move-spec.schema.json",
+  "name": "handheld-observe",
+  "intent": "presence and unpolished truth; someone is there watching",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "sensor_width_mm": 36,
+  "duration_s": 5,
+  "lens": {
+    "focal_mm": 35
+  },
+  "profile": {
+    "type": "minjerk"
+  },
+  "move": {
+    "type": "line",
+    "start": [0.5, 1.25, 2.8],
+    "end": [0.3, 1.2, 2.6]
+  },
+  "look": {
+    "type": "point",
+    "target": [0, 0.8, 0]
+  },
+  "handheld": {
+    "preset": "steady",
+    "seed": 11,
+    "reference_focal_mm": 35
+  },
+  "sharp_background": false,
+  "check_points": [
+    [-2.15, 1.4, -2.14],
+    [-1.6, 1.4, -2.14],
+    [-1.05, 1.4, -2.14],
+    [-0.5, 1.4, -2.14],
+    [0.05, 1.4, -2.14],
+    [0.6, 1.4, -2.14],
+    [1.15, 1.4, -2.14],
+    [1.7, 1.4, -2.14],
+    [2.25, 1.4, -2.14]
+  ]
+}
