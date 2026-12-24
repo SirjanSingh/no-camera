@@ -45,6 +45,16 @@ Make only the kettle pink. Keep everything else exactly the same.
 
 You can also say "now make it look like an old film", "a video game" or "stained glass".
 
+**More to try:**
+
+```text
+/voxel-build show me the chai stall building itself
+```
+
+```text
+/graph my followers going from 0 to 10,000
+```
+
 ## Change one thing, and the rest stays
 
 ![The same frame twice. Only the kettle has changed, from yellow to pink](docs/one-change.jpg)
