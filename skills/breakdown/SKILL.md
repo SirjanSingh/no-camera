@@ -24,7 +24,7 @@ SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/node_modules/hyperframes/package.json" ] || npm install --prefix "$KIT"
 ```
-Needs ffmpeg and Node. It renders with WebGL in headless Chrome.
+Needs ffmpeg and Node. On Windows, if `python3` is missing or opens the Microsoft Store, use `python` or `py` in every command here. It renders with WebGL in headless Chrome.
 
 ## Steps
 1. **Labels.** Ask what the breakdown is for. The model is a phone, so the labels are the user's take on its six layers, top first: the cover glass, the display, the frame, the logic board, the battery and the back. Labels can be literal ("Battery / 3,582 mAh") or a joke ("Battery / never enough").

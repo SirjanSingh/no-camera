@@ -24,7 +24,7 @@ SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/node_modules/hyperframes/package.json" ] || npm install --prefix "$KIT"
 ```
-Needs ffmpeg and Node.
+Needs ffmpeg and Node. On Windows, if `python3` is missing or opens the Microsoft Store, use `python` or `py` in every command here.
 
 ## Steps
 1. **Numbers.** Get the real numbers from the user (or their screenshot). One value per point, oldest first. Never invent data; if they only give a start and an end, ask for the points in between or say the curve is illustrative.

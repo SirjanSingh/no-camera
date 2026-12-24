@@ -22,7 +22,7 @@ SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/node_modules/hyperframes/package.json" ] || npm install --prefix "$KIT"
 ```
-Needs ffmpeg and Node. It renders with WebGL in headless Chrome.
+Needs ffmpeg and Node. On Windows, if `python3` is missing or opens the Microsoft Store, use `python` or `py` in every command here. It renders with WebGL in headless Chrome.
 
 ## Steps
 1. **Trip.** Get the destination name, the minutes and the distance from the user ("home to the gym, 2.8 km, 9 min"). If they only give one of minutes or distance, estimate the other (walking about 12 min per km, cycling about 4, driving in town about 2) and say so.

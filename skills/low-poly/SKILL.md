@@ -23,7 +23,7 @@ SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/node_modules/hyperframes/package.json" ] || npm install --prefix "$KIT"
 ```
-Needs ffmpeg and Node.
+Needs ffmpeg and Node. On Windows, if `python3` is missing or opens the Microsoft Store, use `python` or `py` in every command here.
 
 ## Steps
 1. **Words.** Two captions: the setup while the dog waits, and the turn when the train has gone ("he waited every day" / "for almost 10 years"). Lowercase, no full stops, like the channel's captions. Check the facts of the story.

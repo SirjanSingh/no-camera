@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Links every skill into ~/.claude/skills and installs what the quick skills render with.
+// Links every skill into ~/.claude/skills and installs what they render with.
 //   node install.mjs            install, or update after a git pull
 //   node install.mjs --remove   unlink the skills again
 // Set CLAUDE_SKILLS_DIR to use another folder.
@@ -16,9 +16,10 @@ const removing = process.argv.includes("--remove");
 const works = (command) => {
   try { execSync(command, { stdio: "ignore" }); return true; } catch { return false; }
 };
+const missing = [];
 if (!removing) {
-  if (!works("ffmpeg -version")) { console.error("ffmpeg is missing. Get it from https://ffmpeg.org (Mac: brew install ffmpeg)."); process.exit(1); }
-  if (!works("python3 --version")) console.warn("note: no python3 command found. The quick skills need Python 3.9 or newer.");
+  if (!works("ffmpeg -version")) missing.push("ffmpeg (https://ffmpeg.org)");
+  if (!["python3", "python", "py"].some((python) => works(`${python} -c "import sys; sys.exit(sys.version_info < (3, 9))"`))) missing.push("Python 3.9 or newer (https://python.org)");
 }
 
 const entry = (p) => lstatSync(p, { throwIfNoEntry: false });
@@ -41,7 +42,9 @@ for (const name of readdirSync(path.join(root, "skills"))) {
 }
 
 if (!removing) {
-  console.log("\ninstalling the renderer (a few minutes the first time)");
-  execSync("npm install --no-audit --no-fund", { cwd: path.join(root, "kit"), stdio: "inherit" });
-  console.log(`\nDone. Start a new Claude Code session and type /pick-a-look with your idea.${skipped ? ` ${skipped} skipped, see above.` : ""}`);
+  console.log("\ninstalling the renderers (a few minutes the first time)");
+  for (const folder of ["kit", "skills/animation-styles"]) execSync("npm install --no-audit --no-fund --loglevel=error", { cwd: path.join(root, folder), stdio: "inherit" });
+  if (skipped) console.log(`\n${skipped} skipped, see above.`);
+  if (missing.length) console.log(`\n/animation-styles is ready. The other video skills also need:\n  ${missing.join("\n  ")}`);
+  console.log("\nDone. Start a new Claude Code session and type /pick-a-look with your idea.");
 }

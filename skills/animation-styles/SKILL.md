@@ -14,7 +14,7 @@ The project lives in this skill's folder (the folder holding this file, called `
 ## 0. First time in a session
 1. `cd <skill>` and check `node_modules/` exists. If not, run `npm install` (about a minute, needs Node 18+).
 2. `npm run list` prints all 39 styles with their number, slug and a one-line look.
-3. The first render downloads a headless Chrome once (about 100 MB). It needs internet.
+3. The first render downloads a headless Chrome once (about 100 MB). It needs internet. The styles also load their fonts from Google while rendering, so a network that blocks `fonts.gstatic.com` fails with "Failed to fetch".
 
 ## The usual request: "make a 5-second video of <idea> in <style> style"
 This is the main job (and the prompt on the post that sends people here). Do it end to end without stopping for questions unless the idea is unclear:
@@ -89,6 +89,12 @@ The story is fixed in `src/story.ts`. Keep its timing and change what is drawn. 
 **A longer or different story** (more beats, two actors, a camera move): write a new story file next to `story.ts` (for example `src/films/my-story.ts`) with its own `storyAt(f)` that returns every value the drawing needs, list the new beats in a table at its top, set `durationInFrames` on the film, and keep the rule "the story file owns all timing, the style file owns all looks". Quantise frames (`Math.floor(f / 2) * 2`) only where the style is meant to look hand-made.
 
 Rules for the code: deterministic only (no `Math.random()`, no `Date`; use seeded functions of the frame or index), unique filter and clipPath ids, fonts only via `@remotion/google-fonts/<Font>` with `loadFont()` at module level, and nothing installed beyond `package.json`.
+
+## 3b. Change one thing in a film
+"Make only the kettle blue" means exactly that. Every colour and shape is a value in the film's own file, so:
+1. Work on a film in `src/films/`. For a built-in style, copy its component there first (section 3, step 2) and keep the story unchanged.
+2. Render the frame before the change (`--still 75`), edit only the values that belong to that object, then render it again. If the object shares a colour variable with something else, give the object its own value.
+3. Compare the two pictures. If anything else changed, undo that part.
 
 ## 4. Render
 | Need | Command |
