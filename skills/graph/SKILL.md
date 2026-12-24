@@ -21,8 +21,8 @@ description: Makes a minimal line-graph animation for a reel. A smooth black lin
 This skill's folder is the "Base directory" Claude Code shows when it loads it.
 ```bash
 SKILL_DIR="<base directory of this skill>"
-KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
-[ -s "$KIT/node_modules/hyperframes/package.json" ] || npm install --prefix "$KIT"
+KIT=$(node -p 'require("path").join(require("fs").realpathSync(process.argv[1]), "..", "..", "kit")' "$SKILL_DIR")
+[ -s "$KIT/node_modules/hyperframes/package.json" ] || npm ci --prefix "$KIT"
 ```
 Needs ffmpeg and Node. On Windows, if `python3` is missing or opens the Microsoft Store, use `python` or `py` in every command here.
 

@@ -12,7 +12,7 @@ Everything is drawn in code: SVG with filters, or a `<canvas>` painted each fram
 The project lives in this skill's folder (the folder holding this file, called `<skill>` below). Run commands from there.
 
 ## 0. First time in a session
-1. `cd <skill>` and check `node_modules/` exists. If not, run `npm install` (about a minute, needs Node 18+).
+1. `cd <skill>` and check `node_modules/` exists. If not, run `npm install` (about a minute, needs Node 22+).
 2. `npm run list` prints all 39 styles with their number, slug and a one-line look.
 3. The first render downloads a headless Chrome once (about 100 MB). It needs internet. The styles also load their fonts from Google while rendering, so a network that blocks `fonts.gstatic.com` fails with "Failed to fetch".
 

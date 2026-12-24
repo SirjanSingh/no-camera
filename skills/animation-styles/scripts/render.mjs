@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const entry = "src/index.ts";
 const outDir = path.join(root, "out");
-const bin = path.join(root, "node_modules", ".bin", process.platform === "win32" ? "remotion.cmd" : "remotion");
+const cli = path.join(root, "node_modules", "@remotion", "cli", "remotion-cli.js");
 
 // The style list comes straight from src/catalog.ts, so there is only one list to keep up to date.
 const catalog = readFileSync(path.join(root, "src/catalog.ts"), "utf8");
@@ -49,7 +49,7 @@ const find = (q) => {
 };
 
 const run = (cmdArgs) => {
-  const r = spawnSync(bin, cmdArgs, { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
+  const r = spawnSync(process.execPath, [cli, ...cmdArgs], { cwd: root, stdio: "inherit" });
   if (r.status !== 0) { console.error(`\nRender failed (exit ${r.status}). See the error above.`); process.exit(r.status ?? 1); }
 };
 

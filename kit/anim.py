@@ -52,7 +52,7 @@ def check_setup(three):
     if three and not (KIT / 'node_modules' / 'three' / 'build' / 'three.module.js').exists():
         missing.append('three.js')
     if missing:
-        sys.exit(f'{" and ".join(missing)} not found: run  npm install --prefix "{KIT}"  once, then build again')
+        sys.exit(f'{" and ".join(missing)} not found: run  npm ci --prefix "{KIT}"  once, then build again')
 
 
 def load_spec(path, defaults):

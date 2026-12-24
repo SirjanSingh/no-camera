@@ -80,6 +80,7 @@ The picture is made of code, so the kettle's colour is just a value. Change it, 
 - Videos are about 4 to 5 seconds long and have no sound. Add music in Instagram or your editor.
 - `/animation-styles` makes 4:5 videos. The others are full-screen 9:16.
 - Flat styles take seconds to a minute. 3D ones can take a few minutes.
+- The first install can take up to 10 minutes. Keep about 3 GB of disk space free.
 - Your own story takes Claude a few rounds, because it draws new shapes for it.
 
 ## Install it yourself
@@ -106,7 +107,7 @@ To update, run `git pull` and `node install.mjs` in that folder. To remove the s
 | `Failed to fetch` while rendering | Your network blocks Google Fonts. Try another network |
 | Something else | Paste the error to Claude, or [open an issue](https://github.com/SirjanSingh/no-camera/issues) |
 
-Tested on Linux. Windows is being tested. Mac should work but has not been tried yet.
+Tested on Linux and Windows. Mac should work but has not been tried yet.
 
 ## For Claude
 

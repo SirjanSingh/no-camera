@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks a finished vertical video and makes a contact sheet of it. Needs ffmpeg and Python 3.9+, nothing else.
+"""Checks a finished 9:16 or 4:5 video and makes a contact sheet of it. Needs ffmpeg and Python 3.9+, nothing else.
 
     python3 check.py <video> [--sheet out.jpg] [--frames 8] [--loop]
 
@@ -7,6 +7,7 @@ Prints one line per check. Exits 1 if anything FAILs, 2 if the video can't be re
 """
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -66,12 +67,13 @@ def loop_similarity(video):
     return float(re.search(r'All:([\d.]+)', log).group(1))
 
 
-def sheet(video, out, duration, count):
+def sheet(video, out, duration, count, mark_safe):
+    """mark_safe draws the safe area, which only means something on a 9:16 video"""
     k = 270 / 1080
     safe = (f'drawbox=x={SAFE["side"] * k:.0f}:y={SAFE["top"] * k:.0f}:w={(1080 - 2 * SAFE["side"]) * k:.0f}:'
             f'h={(SAFE["bottom"] - SAFE["top"]) * k:.0f}:color=red@0.8:t=2')
     fit = 'scale=270:480:force_original_aspect_ratio=decrease,pad=270:480:(ow-iw)/2:(oh-ih)/2'
-    ffmpeg_log('-y', '-i', video, '-vf', f'fps={count / duration:.6f},{fit},{safe},tile={count}x1', '-frames:v', '1', out)
+    ffmpeg_log('-y', '-i', video, '-vf', f'fps={count / duration:.6f},{fit},{safe if mark_safe else "null"},tile={count}x1', '-frames:v', '1', out)
 
 
 def main():
@@ -91,7 +93,9 @@ def main():
 
     picture, has_sound, duration = probe(a.video)
     w, h = picture['width'], picture['height']
-    say('ok' if w * 16 == h * 9 and w >= 1080 else 'FAIL', f'size {w}x{h}, want 9:16 and at least 1080 wide')
+    shape = {(9, 16): '9:16, for Reels and Shorts', (4, 5): '4:5, for the feed'}.get((w // math.gcd(w, h), h // math.gcd(w, h)))
+    say('ok' if shape and w >= 1080 else 'FAIL', f'size {w}x{h} ({shape or "neither 9:16 nor 4:5"}), want at least 1080 wide')
+    reel = w * 16 == h * 9
     say('ok' if picture.get('pix_fmt') == 'yuv420p' else 'FAIL', f'pixel format {picture.get("pix_fmt")}, want yuv420p so every phone plays it')
 
     black = black_stretches(a.video, BLACK_SECONDS)
@@ -117,8 +121,8 @@ def main():
         say('ok' if score >= LOOP_SSIM else 'look', f'first and last frame are {score:.0%} alike')
 
     out = a.sheet or a.video.with_suffix('.sheet.jpg')
-    sheet(a.video, out, duration, a.frames)
-    print(f'\ncontact sheet: {out}\nnow open it and look: the red box is what Instagram leaves uncovered')
+    sheet(a.video, out, duration, a.frames, reel)
+    print(f'\ncontact sheet: {out}\nnow open it and look' + (': the red box is what Instagram leaves uncovered' if reel else ''))
     sys.exit(1 if failed else 0)
 
 

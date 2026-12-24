@@ -48,6 +48,7 @@ Sirf kettle ka rang pink karo. Baaki sab bilkul waisa hi rakhna.
 ## Kaam ki baatein
 
 - Video 4 se 5 second ka hota hai aur usme sound nahi hoti. Music Instagram ya apne editor mein daalo.
+- Pehli baar install mein 10 minute tak lag sakte hain. Laptop mein kareeb 3 GB jagah khaali rakhna.
 - Apni nayi kahani ke liye Claude ko thode rounds lagte hain, kyunki naye shapes draw karne padte hain.
 - Koi error aaye to use Claude ko paste kar do, ya [yahan batao](https://github.com/SirjanSingh/no-camera/issues).
 

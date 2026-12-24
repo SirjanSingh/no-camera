@@ -42,8 +42,8 @@ for (const name of readdirSync(path.join(root, "skills"))) {
 }
 
 if (!removing) {
-  console.log("\ninstalling the renderers (a few minutes the first time)");
-  for (const folder of ["kit", "skills/animation-styles"]) execSync("npm install --no-audit --no-fund --loglevel=error", { cwd: path.join(root, folder), stdio: "inherit" });
+  console.log("\ninstalling the renderers (up to 10 minutes the first time, with no progress shown)");
+  for (const folder of ["kit", "skills/animation-styles"]) execSync("npm ci --no-audit --no-fund --loglevel=error", { cwd: path.join(root, folder), stdio: "inherit" });
   if (skipped) console.log(`\n${skipped} skipped, see above.`);
   if (missing.length) console.log(`\n/animation-styles is ready. The other video skills also need:\n  ${missing.join("\n  ")}`);
   console.log("\nDone. Start a new Claude Code session and type /pick-a-look with your idea.");

@@ -1,7 +1,7 @@
 {
   "name": "no-camera-kit",
   "private": true,
-  "description": "What the quick skills render with. Installed by ../install.sh.",
+  "description": "What the quick skills render with. Installed by ../install.mjs.",
   "dependencies": {
     "gsap": "3.12.5",
     "hyperframes": "0.8.34",

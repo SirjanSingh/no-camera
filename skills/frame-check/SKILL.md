@@ -8,14 +8,14 @@ description: Checks a finished vertical video before it is posted. Finds black o
 The script finds what can be measured. You find the rest by looking.
 
 ## Steps
-1. Run it. Add `--loop` if the video is meant to loop.
+1. Run it. Add `--loop` if the video is meant to loop. On Windows, if `python3` is missing or opens the Microsoft Store, use `python` or `py`.
    ```bash
    python3 "<base directory of this skill>/check.py" video.mp4
    ```
 2. **Open the contact sheet and look at every frame.** Never report on a video you have not looked at.
 3. Answer these from the pictures:
    - Would the first frame make someone stop, with the sound off?
-   - Is all text inside the red box, spelled right and readable at phone size?
+   - Is all text inside the red box (9:16 videos only), spelled right and readable at phone size?
    - Does anything overlap, get cut off, float or poke through something else?
    - Is the last frame the best one, or does the video just run out?
 4. Fix every `FAIL`. For each `look`, decide whether it is on purpose (a held ending often is) and say so.
